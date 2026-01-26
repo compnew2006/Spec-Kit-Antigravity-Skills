@@ -1,6 +1,9 @@
 ---
 name: speckit.clarify
 description: Identify underspecified areas in the current feature spec by asking up to 5 highly targeted clarification questions and encoding answers back into the spec.
+version: 1.0.0
+depends-on:
+  - speckit.specify
 handoffs: 
   - label: Build Technical Plan
     agent: speckit.plan
