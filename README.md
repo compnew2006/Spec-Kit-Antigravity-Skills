@@ -13,7 +13,7 @@ Welcome to the **Antigravity Edition** of Spec-Kit. This system is architected t
 ### 🔄 Dual-Mode Intelligence
 In this edition, Spec-Kit commands have been split into two interactive layers:
 
-1.  **Workflows (`/command`)**: High-level orchestrations that guide the agent through a series of logical steps. Used for manual triggering and guided processes.
+1.  **Workflows (`/command`)**: High-level orchestrations that guide the agent through a series of logical steps. **The easiest way to run a skill is by typing its corresponding workflow command.**
 2.  **Skills (`@speckit.name`)**: Packaged agentic capabilities. Mentions of a skill give the agent immediate context and autonomous "know-how" to execute the specific toolset associated with that phase.
 
 > **To understand the power of Skills in Antigravity, read the docs here:**
