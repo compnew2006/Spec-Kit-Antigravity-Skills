@@ -80,10 +80,10 @@ The toolkit is organized into modular components that provide both the logic (Sc
 | **Decomposition** | `/05-speckit.tasks` | `@speckit.tasks` | Breaks plans into atomic tasks. |
 | **Consistency** | `/06-speckit.analyze` | `@speckit.analyze` | Cross-checks Spec vs Plan vs Tasks. |
 | **Execution** | `/07-speckit.implement` | `@speckit.implement` | Builds implementation with safety protocols. |
-| **Validation** | `/08-speckit.validate` | `@speckit.validate` | Verifies implementation matches Spec. |
-| **Testing** | `/09-speckit.tester` | `@speckit.tester` | Runs tests & reports coverage. |
-| **Review** | `/10-speckit.reviewer` | `@speckit.reviewer` | Performs code review. |
-| **Quality** | `/11-speckit.checker` | `@speckit.checker` | Runs static analysis tools. |
+| **Quality** | `/08-speckit.checker` | `@speckit.checker` | Runs static analysis (Linting, Security, Types). |
+| **Testing** | `/09-speckit.tester` | `@speckit.tester` | Runs test suite & reports coverage. |
+| **Review** | `/10-speckit.reviewer` | `@speckit.reviewer` | Performs code review (Logic, Perf, Style). |
+| **Validation** | `/11-speckit.validate` | `@speckit.validate` | Verifies implementation matches Spec requirements. |
 | **Preparation** | `/speckit.prepare` | N/A | Runs Specify -> Analyze sequence. |
 | **Checklist** | `/util-speckit.checklist` | `@speckit.checklist` | Generates feature checklists. |
 | **Diff** | `/util-speckit.diff` | `@speckit.diff` | Compares artifact versions. |
@@ -91,6 +91,49 @@ The toolkit is organized into modular components that provide both the logic (Sc
 | **Red Team** | `/util-speckit.quizme` | `@speckit.quizme` | Challenges logical flaws. |
 | **Status** | `/util-speckit.status` | `@speckit.status` | Shows feature completion status. |
 | **Tracking** | `/util-speckit.taskstoissues`| `@speckit.taskstoissues`| Syncs tasks to GitHub/Jira/etc. |
+
+---
+
+## 🛡️ The Quality Assurance Pipeline
+
+The following skills are designed to work together as a comprehensive defense against regression and poor quality. Run them in this order:
+
+| Step | Skill | Core Question | Focus |
+| :--- | :--- | :--- | :--- |
+| **1. Checker** | `@speckit.checker` | *"Is the code compliant?"* | **Syntax & Security**. Runs compilation, linting (ESLint/GolangCI), and vulnerability scans (npm audit/govulncheck). Catches low-level errors first. |
+| **2. Tester** | `@speckit.tester` | *"Does it work?"* | **Functionality**. Executes your test suite (Jest/Pytest/Go Test) to ensure logic performs as expected and tests pass. |
+| **3. Reviewer** | `@speckit.reviewer` | *"Is the code written well?"* | **Quality & Maintainability**. Analyzes code structure for complexity, performance bottlenecks, and best practices, acting as a senior peer reviewer. |
+| **4. Validate** | `@speckit.validate` | *"Did we build the right thing?"* | **Requirements**. Semantically compares the implementation against the defined `spec.md` and `plan.md` to ensure all feature requirements are met. |
+
+---
+
+---
+
+## 🏗️ The Design & Management Pipeline
+
+These workflows function as the "Control Plane" of the project, managing everything from idea inception to status tracking.
+
+| Step | Workflow | Core Question | Focus |
+| :--- | :--- | :--- | :--- |
+| **1. Preparation** | `/speckit.prepare` | *"Are we ready?"* | **The Macro-Workflow**. Runs Skills 02–06 (Specify $\to$ Clarify $\to$ Plan $\to$ Tasks $\to$ Analyze) in one sequence to go from "Idea" to "Ready to Code". |
+| **2. Migration** | `/util-speckit.migrate` | *"Can we import?"* | **Onboarding**. Reverse-engineers existing code into `spec.md`, `plan.md`, and `tasks.md`. |
+| **3. Red Team** | `/util-speckit.quizme` | *"What did we miss?"* | **Hardening**. Socratic questioning to find logical gaps in your specification before you plan. |
+| **4. Export** | `/util-speckit.taskstoissues` | *"Who does what?"* | **Handoff**. Converts your `tasks.md` into real GitHub/Jira issues for the team. |
+| **5. Status** | `/util-speckit.status` | *"Are we there yet?"* | **Tracking**. Scans all artifacts to report feature completion percentage. |
+| **6. Utilities** | `/util-speckit.diff` <br> `/util-speckit.checklist` | *"What changed?"* | **Support**. View artifact diffs or generate quick acceptance checklists. |
+
+### 🔄 The Design Sequence
+
+**Stage 1: Inception**
+*   *Legacy Project?* $\to$ Run **`/util-speckit.migrate`**.
+*   *New Feature?* $\to$ Run **`/speckit.prepare`**.
+
+**Stage 2: Hardening**
+*   Run **`/util-speckit.quizme`** to catch edge cases.
+*   Run **`/speckit.prepare`** again to regenerate the Plan based on restricted specs.
+
+**Stage 3: Handoff**
+*   Run **`/util-speckit.taskstoissues`** to sync with your board.
 
 ---
 
