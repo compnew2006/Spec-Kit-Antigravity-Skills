@@ -28,6 +28,8 @@ To enable these agent capabilities in your project:
 1.  **Add the folder**: Drop the `.agent/` folder into the root of your project workspace.
 2.  **That's it!** Antigravity automatically detects the `.agent/skills` and `.agent/workflows` directories. It will instantly gain the ability to perform Spec-Driven Development.
 
+> **💡 Compatibility Note:** This toolkit is fully compatible with **Claude Code**. To use it with Claude, simply rename the `.agent` folder to `.claude`. The skills and workflows will function identically.
+
 ---
 
 ## 🏗️ The Architecture
