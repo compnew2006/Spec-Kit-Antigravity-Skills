@@ -159,6 +159,37 @@ Once the `.agent` folder is present, you can talk to your agent as a partner. Yo
 
 ---
 
+## 🏆 Best Practices for Antigravity
+
+To get the most out of this system, follow these **Spec-Driven Development (SDD)** rules:
+
+### 1. The Constitution is King 👑
+**Never skip `/01-speckit.constitution`.**
+*   This file is the "Context Window Anchor" for the AI.
+*   It prevents hallucinations about tech stack (e.g., "Don't use jQuery" or "Always use TypeScript strict mode").
+*   **Tip:** If Antigravity makes a style mistake, don't just fix the code—update the Constitution so it never happens again.
+
+### 2. The Layered Defense 🛡️
+Don't rush to code. The workflow exists to catch errors *cheaply* before they become expensive bugs.
+*   **Ambiguity Layer**: `/03-speckit.clarify` catches misunderstandings.
+*   **Logic Layer**: `/util-speckit.quizme` catches edge cases.
+*   **Consistency Layer**: `/06-speckit.analyze` catches gaps between Spec and Plan.
+
+### 3. The 15-Minute Rule ⏱️
+When generating `tasks.md` (Skill 05), ensure tasks are **atomic**.
+*   **Bad Task**: "Implement User Auth" (Too big, AI will get lost).
+*   **Good Task**: "Create `User` Mongoose schema with email validation" (Perfect).
+*   **Rule of Thumb**: If a task takes Antigravity more than 3 tool calls to finish, it's too big. Break it down.
+
+### 4. "Refine, Don't Rewind" ⏩
+If you change your mind mid-project:
+1.  Don't just edit the code.
+2.  Edit the `spec.md` to reflect the new requirement.
+3.  Run `/util-speckit.diff` to see the drift.
+4.  This keeps your documentation alive and truthful.
+
+---
+
 ## 🧩 Adaptation Notes
 
 *   **Skill-Based Autonomy**: Mentions like `@speckit.plan` trigger the agent's internalized understanding of how to perform that role.
