@@ -5,3 +5,4 @@ tests/
 install.sh
 install.ps1
 CONTRIBUTING.md
+catalog.json

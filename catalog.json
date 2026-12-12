@@ -1,0 +1,42 @@
+{
+    "catalog_url": "https://raw.githubusercontent.com/compnew2006/Spec-Kit-Antigravity-Skills/main/catalog.json",
+    "extensions": {
+        "agy": {
+            "author": "Noiemany Mostafa Mohamed",
+            "category": "process",
+            "changelog": "https://github.com/compnew2006/Spec-Kit-Antigravity-Skills/blob/main/CHANGELOG.md",
+            "created_at": "2026-12-12T07:12:00Z",
+            "description": "QA and lifecycle skills for Spec Kit in Google Antigravity: checker, tester, reviewer, validate, quizme, status, diff, and migrate.",
+            "documentation": "https://github.com/compnew2006/Spec-Kit-Antigravity-Skills/blob/main/README.md",
+            "download_url": "https://github.com/compnew2006/Spec-Kit-Antigravity-Skills/archive/refs/tags/v2.0.0.zip",
+            "downloads": 0,
+            "effect": "read-write",
+            "homepage": "https://github.com/compnew2006/Spec-Kit-Antigravity-Skills",
+            "id": "agy",
+            "license": "MIT",
+            "name": "Antigravity QA Layer for Spec Kit",
+            "provides": {
+                "commands": 8,
+                "hooks": 1
+            },
+            "repository": "https://github.com/compnew2006/Spec-Kit-Antigravity-Skills",
+            "requires": {
+                "speckit_version": ">=1.0.0,<2.0.0"
+            },
+            "sha256": "77d58cdd10d7067335bffa30b40b5a361b2c01124f89d10cc8ff06ce0d14fa8e",
+            "stars": 76,
+            "tags": [
+                "antigravity",
+                "qa",
+                "testing",
+                "code-review",
+                "sdd"
+            ],
+            "updated_at": "2026-12-12T07:22:00Z",
+            "verified": true,
+            "version": "2.0.0"
+        }
+    },
+    "schema_version": "1.0",
+    "updated_at": "2026-12-12T07:22:00Z"
+}

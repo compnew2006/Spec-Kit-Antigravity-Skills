@@ -81,6 +81,21 @@ mkdir -p .agents/rules   # then copy antigravity/rules/speckit-sdd.md into it
 Already have a Spec Kit project? `specify integration install agy`, then the
 `extension add` line above.
 
+**Or via this repo's own catalog** — add it once as a trusted source, then
+install and update by name:
+
+```bash
+specify extension catalog add \
+  --name "noiemany" \
+  --priority 2 \
+  --install-allowed \
+  --description "Antigravity QA Layer for Spec Kit" \
+  https://raw.githubusercontent.com/compnew2006/Spec-Kit-Antigravity-Skills/main/catalog.json
+
+specify extension search agy   # discoverable
+specify extension add agy      # install by name
+```
+
 ## The full pipeline
 
 ```text
