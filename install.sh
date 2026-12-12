@@ -29,7 +29,7 @@ specify version >/dev/null
 if [ -f "$SCRIPT_DIR/extension.yml" ]; then
   EXT_SOURCE=("--dev" "$SCRIPT_DIR")
 else
-  EXT_SOURCE=("--from" "$EXT_REPO/archive/refs/heads/main.zip")
+  EXT_SOURCE=("agy" "--from" "$EXT_REPO/archive/refs/heads/main.zip")
 fi
 
 if [ $# -ge 1 ]; then

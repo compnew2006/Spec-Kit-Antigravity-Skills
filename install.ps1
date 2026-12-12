@@ -20,7 +20,7 @@ if (-not (Get-Command specify -ErrorAction SilentlyContinue)) {
 if (Test-Path (Join-Path $ScriptDir "extension.yml")) {
     $ExtArgs = @("--dev", $ScriptDir)
 } else {
-    $ExtArgs = @("--from", "$ExtRepo/archive/refs/heads/main.zip")
+    $ExtArgs = @("agy", "--from", "$ExtRepo/archive/refs/heads/main.zip")
 }
 
 if ($args.Count -ge 1) {

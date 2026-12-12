@@ -1,0 +1,7 @@
+# Development-only files, excluded from the installed extension copy.
+tests/
+.github/
+.gitignore
+install.sh
+install.ps1
+CONTRIBUTING.md

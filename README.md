@@ -74,7 +74,7 @@ cd your-project
 uv tool install specify-cli
 specify init my-project --integration agy     # core Spec Kit skills
 cd my-project
-specify extension add --from https://github.com/compnew2006/Spec-Kit-Antigravity-Skills/archive/refs/heads/main.zip
+specify extension add agy --from https://github.com/compnew2006/Spec-Kit-Antigravity-Skills/archive/refs/heads/main.zip
 mkdir -p .agents/rules   # then copy antigravity/rules/speckit-sdd.md into it
 ```
 
