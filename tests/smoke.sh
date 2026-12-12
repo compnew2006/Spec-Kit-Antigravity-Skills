@@ -48,4 +48,9 @@ esac
 "$SPECIFY" workflow add "$REPO_ROOT/workflows/agy-qa-cycle/workflow.yml" >/dev/null \
   || { echo "workflow add failed"; fail=1; }
 
-[ "$fail" -eq 0 ] && echo "SMOKE TEST PASSED" || { echo "SMOKE TEST FAILED"; exit 1; }
+if [ "$fail" -eq 0 ]; then
+  echo "SMOKE TEST PASSED"
+else
+  echo "SMOKE TEST FAILED"
+  exit 1
+fi
