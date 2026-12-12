@@ -1,0 +1,58 @@
+schema_version: "1.0"
+workflow:
+  id: "agy-qa-cycle"
+  name: "Antigravity QA Cycle"
+  version: "2.0.0"
+  author: "Noiemany Mostafa Mohamed"
+  description: "Runs checker → tester → reviewer → validate with a review gate, for a Spec Kit project using the agy extension"
+
+requires:
+  speckit_version: ">=1.0.0"
+  integrations:
+    any:
+      - "agy"
+
+inputs:
+  scope:
+    type: string
+    default: ""
+    prompt: "Optional scope (paths or feature name); empty = whole project / current feature"
+  integration:
+    type: string
+    default: "agy"
+    prompt: "Integration to dispatch through"
+  speckit_review_qa_verdict:
+    type: string
+    default: ""
+
+steps:
+  - id: checker
+    command: speckit.agy.checker
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "{{ inputs.scope }}"
+
+  - id: tester
+    command: speckit.agy.tester
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "{{ inputs.scope }}"
+
+  - id: reviewer
+    command: speckit.agy.reviewer
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "{{ inputs.scope }}"
+
+  - id: validate
+    command: speckit.agy.validate
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "{{ inputs.scope }}"
+
+  - id: review-qa
+    type: gate
+    verdict_input: speckit_review_qa_verdict
+    message: "Review the QA reports (checker, tester, reviewer, validate) before merging."
+    options: [approve, reject]
+    on_reject: abort

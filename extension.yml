@@ -1,0 +1,65 @@
+schema_version: "1.0"
+
+extension:
+  id: "agy"
+  name: "Antigravity QA Layer for Spec Kit"
+  version: "2.0.0"
+  description: "QA and lifecycle skills for Spec Kit in Google Antigravity: checker, tester, reviewer, validate, quizme, status, diff, and migrate."
+  category: "process"
+  effect: "read-write"
+  author: "Noiemany Mostafa Mohamed"
+  repository: "https://github.com/compnew2006/Spec-Kit-Antigravity-Skills"
+  license: "MIT"
+  homepage: "https://github.com/compnew2006/Spec-Kit-Antigravity-Skills"
+
+requires:
+  # Tested against Spec Kit 1.5.0 (2026-12-09) with the native `agy`
+  # integration. Antigravity CLI v1.0.0+ or Antigravity IDE v2.0.0+.
+  speckit_version: ">=1.0.0,<2.0.0"
+
+provides:
+  commands:
+    - name: "speckit.agy.checker"
+      file: "commands/checker.md"
+      description: "Run the project's static checks (build, lint, types, security) and aggregate the results with evidence. Use after implementing; don't use to run the test suite (use speckit.agy.tester)."
+    - name: "speckit.agy.tester"
+      file: "commands/tester.md"
+      description: "Run the project's test suite, measure coverage when configured, and report pass/fail with evidence. Use to verify behaviour; don't use for lint or type checks (use speckit.agy.checker)."
+    - name: "speckit.agy.reviewer"
+      file: "commands/reviewer.md"
+      description: "Review the current diff like a senior peer: correctness, security, performance, maintainability, with severity and file:line evidence. Use before merging; don't use to check spec compliance (use speckit.agy.validate)."
+    - name: "speckit.agy.validate"
+      file: "commands/validate.md"
+      description: "Verify the implementation against spec.md requirement by requirement, with evidence per requirement. Use after implement; don't use for code-style review (use speckit.agy.reviewer)."
+    - name: "speckit.agy.quizme"
+      file: "commands/quizme.md"
+      description: "Red-team the specification with Socratic questions to expose edge cases and logical gaps before planning. Use after specify; don't use to resolve known ambiguities (use speckit.clarify)."
+    - name: "speckit.agy.status"
+      file: "commands/status.md"
+      description: "Show a dashboard of every feature under specs/: phase, task completion, and blockers. Use for a progress overview; don't use to modify anything."
+    - name: "speckit.agy.diff"
+      file: "commands/diff.md"
+      description: "Compare two versions of a spec, plan, or tasks file and explain what changed and what it affects. Use after editing artifacts; don't use for code diffs (use git)."
+    - name: "speckit.agy.migrate"
+      file: "commands/migrate.md"
+      description: "Reverse-engineer an existing codebase into spec.md, plan.md, and tasks.md so it can enter the Spec Kit workflow. Use once when adopting Spec Kit on a legacy project; don't use for new features (use speckit.specify)."
+
+  config:
+    - name: "agy-config.yml"
+      template: "config-template.yml"
+      description: "Optional overrides for check/test commands and report locations"
+      required: false
+
+hooks:
+  after_implement:
+    command: "speckit.agy.checker"
+    optional: true
+    prompt: "Run static checks (checker) on the implementation?"
+    description: "Offer the QA layer right after implementation"
+
+tags:
+  - "antigravity"
+  - "qa"
+  - "testing"
+  - "code-review"
+  - "sdd"
