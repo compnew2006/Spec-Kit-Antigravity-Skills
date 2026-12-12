@@ -1,0 +1,24 @@
+# Antigravity QA Layer configuration (optional).
+# Installed to .specify/extensions/agy/agy-config.yml
+# Leave a value empty to let the skills auto-detect it from the project
+# (package.json scripts, Makefile targets, pyproject.toml, go.mod, ...).
+
+commands:
+  # Static checks, run in order by /speckit-agy-checker.
+  # Example: ["npm run build", "npm run lint", "npx tsc --noEmit"]
+  check: []
+
+  # Test command for /speckit-agy-tester. Example: "npm test"
+  test: ""
+
+  # Coverage command for /speckit-agy-tester. Example: "npm run coverage"
+  coverage: ""
+
+reports:
+  # Where QA reports are written, relative to the project root.
+  # Default when empty: specs/<feature>/reports/
+  directory: ""
+
+review:
+  # Minimum severity the reviewer reports: critical | high | medium | low
+  min_severity: "low"

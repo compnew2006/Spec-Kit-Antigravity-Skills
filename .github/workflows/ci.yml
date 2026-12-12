@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install Specify CLI (pinned to the tested release)
+        run: uv tool install specify-cli==1.5.0
+      - name: Smoke test (init agy + install extension + verify skills)
+        run: bash tests/smoke.sh
+      - name: ShellCheck installers
+        run: shellcheck install.sh tests/smoke.sh
